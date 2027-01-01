@@ -1,0 +1,14 @@
+{
+  "components": {
+    "welcome": {
+      "id": "welcome",
+      "path": "./stories/Welcome.stories.tsx",
+      "name": "Welcome",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"Welcome\" component.\nstories/Welcome.stories.tsx: (18:0)\n> 18 | const meta: Meta<typeof Welcome> = {\n     | ^\n\n./stories/Welcome.stories.tsx:\nimport type { Meta, StoryObj } from '@storybook/react'\nimport React from 'react'\n\nconst Welcome = () => {\n  return (\n    <div style={{ maxWidth: '600px', margin: '0 auto', padding: '2rem' }}>\n      <h1 style={{ fontSize: '2rem', fontWeight: 'bold', marginBottom: '1rem' }}>\n        Welcome to Storybook!\n      </h1>\n      <p style={{ color: '#666', lineHeight: '1.6' }}>\n        This is your Storybook for the FlexibleSlideout component.\n        Once this loads successfully, we can add the slideout stories.\n      </p>\n    </div>\n  )\n}\n\nconst meta: Meta<typeof Welcome> = {\n  title: 'Welcome',\n  component: Welcome,\n  parameters: {\n    layout: 'centered',\n  },\n}\n\nexport default meta\ntype Story = StoryObj<typeof meta>\n\nexport const Default: Story = {}\n"
+      }
+    }
+  }
+}

@@ -1,0 +1,253 @@
+{
+  "components": {
+    "components-contentfulslideout": {
+      "id": "components-contentfulslideout",
+      "path": "./src/components/slideout/ContentfulSlideout.stories.tsx",
+      "name": "ContentfulSlideout",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ContentfulSlideout",
+        "exportName": "ContentfulSlideout",
+        "filePath": "src/components/slideout/ContentfulSlideout.tsx",
+        "props": {
+          "isOpen": {
+            "name": "isOpen",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ContentfulSlideoutProps",
+              "fileName": "src/components/slideout/ContentfulSlideout.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ContentfulSlideoutProps",
+                "fileName": "src/components/slideout/ContentfulSlideout.tsx"
+              }
+            ]
+          },
+          "onClose": {
+            "name": "onClose",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ContentfulSlideoutProps",
+              "fileName": "src/components/slideout/ContentfulSlideout.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ContentfulSlideoutProps",
+                "fileName": "src/components/slideout/ContentfulSlideout.tsx"
+              }
+            ]
+          },
+          "entry": {
+            "name": "entry",
+            "required": true,
+            "type": {
+              "name": "ContentfulEntry | null"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ContentfulSlideoutProps",
+              "fileName": "src/components/slideout/ContentfulSlideout.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ContentfulSlideoutProps",
+                "fileName": "src/components/slideout/ContentfulSlideout.tsx"
+              }
+            ]
+          },
+          "onSave": {
+            "name": "onSave",
+            "required": false,
+            "type": {
+              "name": "(entry: ContentfulEntry) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ContentfulSlideoutProps",
+              "fileName": "src/components/slideout/ContentfulSlideout.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ContentfulSlideoutProps",
+                "fileName": "src/components/slideout/ContentfulSlideout.tsx"
+              }
+            ]
+          },
+          "onPublish": {
+            "name": "onPublish",
+            "required": false,
+            "type": {
+              "name": "(entry: ContentfulEntry) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ContentfulSlideoutProps",
+              "fileName": "src/components/slideout/ContentfulSlideout.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ContentfulSlideoutProps",
+                "fileName": "src/components/slideout/ContentfulSlideout.tsx"
+              }
+            ]
+          },
+          "onPreview": {
+            "name": "onPreview",
+            "required": false,
+            "type": {
+              "name": "(entry: ContentfulEntry) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ContentfulSlideoutProps",
+              "fileName": "src/components/slideout/ContentfulSlideout.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ContentfulSlideoutProps",
+                "fileName": "src/components/slideout/ContentfulSlideout.tsx"
+              }
+            ]
+          },
+          "readOnly": {
+            "name": "readOnly",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ContentfulSlideoutProps",
+              "fileName": "src/components/slideout/ContentfulSlideout.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ContentfulSlideoutProps",
+                "fileName": "src/components/slideout/ContentfulSlideout.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "isOpen": {
+          "name": "isOpen",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onClose": {
+          "name": "onClose",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "entry": {
+          "name": "entry",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ContentfulEntry | null"
+          },
+          "table": {
+            "type": {
+              "summary": "ContentfulEntry | null"
+            }
+          }
+        },
+        "onSave": {
+          "name": "onSave",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(entry: ContentfulEntry) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(entry: ContentfulEntry) => void"
+            }
+          }
+        },
+        "onPublish": {
+          "name": "onPublish",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(entry: ContentfulEntry) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(entry: ContentfulEntry) => void"
+            }
+          }
+        },
+        "onPreview": {
+          "name": "onPreview",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(entry: ContentfulEntry) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(entry: ContentfulEntry) => void"
+            }
+          }
+        },
+        "readOnly": {
+          "name": "readOnly",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

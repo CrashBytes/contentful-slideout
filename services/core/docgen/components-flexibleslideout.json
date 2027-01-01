@@ -1,0 +1,243 @@
+{
+  "components": {
+    "components-flexibleslideout": {
+      "id": "components-flexibleslideout",
+      "path": "./src/components/slideout/FlexibleSlideout.stories.tsx",
+      "name": "FlexibleSlideout",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "FlexibleSlideout",
+        "exportName": "FlexibleSlideout",
+        "filePath": "src/components/slideout/FlexibleSlideout.tsx",
+        "props": {
+          "isOpen": {
+            "name": "isOpen",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FlexibleSlideoutProps",
+              "fileName": "src/components/slideout/FlexibleSlideout.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FlexibleSlideoutProps",
+                "fileName": "src/components/slideout/FlexibleSlideout.tsx"
+              }
+            ]
+          },
+          "onClose": {
+            "name": "onClose",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FlexibleSlideoutProps",
+              "fileName": "src/components/slideout/FlexibleSlideout.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FlexibleSlideoutProps",
+                "fileName": "src/components/slideout/FlexibleSlideout.tsx"
+              }
+            ]
+          },
+          "entryType": {
+            "name": "entryType",
+            "required": true,
+            "type": {
+              "name": "SlideoutEntryType"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FlexibleSlideoutProps",
+              "fileName": "src/components/slideout/FlexibleSlideout.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FlexibleSlideoutProps",
+                "fileName": "src/components/slideout/FlexibleSlideout.tsx"
+              }
+            ]
+          },
+          "data": {
+            "name": "data",
+            "required": true,
+            "type": {
+              "name": "SlideoutEntry"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FlexibleSlideoutProps",
+              "fileName": "src/components/slideout/FlexibleSlideout.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FlexibleSlideoutProps",
+                "fileName": "src/components/slideout/FlexibleSlideout.tsx"
+              }
+            ]
+          },
+          "props": {
+            "name": "props",
+            "required": false,
+            "type": {
+              "name": "Record<string, any>"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "{}"
+            },
+            "parent": {
+              "name": "FlexibleSlideoutProps",
+              "fileName": "src/components/slideout/FlexibleSlideout.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FlexibleSlideoutProps",
+                "fileName": "src/components/slideout/FlexibleSlideout.tsx"
+              }
+            ]
+          },
+          "viewMode": {
+            "name": "viewMode",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"desktop\" | \"tablet\" | \"mobile\"",
+              "value": [
+                {
+                  "value": "\"desktop\""
+                },
+                {
+                  "value": "\"tablet\""
+                },
+                {
+                  "value": "\"mobile\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'desktop'"
+            },
+            "parent": {
+              "name": "FlexibleSlideoutProps",
+              "fileName": "src/components/slideout/FlexibleSlideout.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FlexibleSlideoutProps",
+                "fileName": "src/components/slideout/FlexibleSlideout.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "isOpen": {
+          "name": "isOpen",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onClose": {
+          "name": "onClose",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "entryType": {
+          "name": "entryType",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "SlideoutEntryType"
+          },
+          "table": {
+            "type": {
+              "summary": "SlideoutEntryType"
+            }
+          }
+        },
+        "data": {
+          "name": "data",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "SlideoutEntry"
+          },
+          "table": {
+            "type": {
+              "summary": "SlideoutEntry"
+            }
+          }
+        },
+        "props": {
+          "name": "props",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Record<string, any>"
+          },
+          "table": {
+            "type": {
+              "summary": "Record<string, any>"
+            },
+            "defaultValue": {
+              "summary": "{  }"
+            }
+          }
+        },
+        "viewMode": {
+          "name": "viewMode",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"desktop\" | \"tablet\" | \"mobile\"",
+            "name": "enum",
+            "value": [
+              "desktop",
+              "tablet",
+              "mobile"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"desktop\" | \"tablet\" | \"mobile\""
+            },
+            "defaultValue": {
+              "summary": "'desktop'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

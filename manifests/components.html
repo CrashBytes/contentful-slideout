@@ -1,0 +1,1575 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Components Manifest</title>
+  <style>
+      :root {
+          --bg: #0b0c10;
+          --panel: #121318;
+          --muted: #9aa0a6;
+          --fg: #e8eaed;
+          --ok: #22c55e;
+          --info: #1e88e5;
+          --err: #c62828;
+          --ok-bg: #0c1a13;
+          --info-bg: #0c1624;
+          --err-bg: #1a0e0e;
+          --chip: #1f2330;
+          --border: #2b2f3a;
+          --link: #8ab4f8;
+          --active-ring: 1px; /* 1px active ring for pills and toggles */
+      }
+
+      * {
+          box-sizing: border-box;
+      }
+
+      html,
+      body {
+          margin: 0;
+          background: var(--bg);
+          color: var(--fg);
+          font: 14px/1.5 system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Ubuntu,
+          Cantarell,
+          'Helvetica Neue',
+          Arial,
+          'Noto Sans';
+      }
+
+      .wrap {
+          max-width: 1100px;
+          margin: 0 auto;
+          padding: 16px 20px;
+      }
+
+      header {
+          position: sticky;
+          top: 0;
+          backdrop-filter: blur(6px);
+          background: color-mix(in srgb, var(--bg) 84%, transparent);
+          border-bottom: 1px solid var(--border);
+          z-index: 10;
+      }
+
+      h1 {
+          font-size: 20px;
+          margin: 0 0 6px;
+      }
+
+      .summary {
+          display: flex;
+          gap: 12px;
+          flex-wrap: wrap;
+          align-items: center;
+      }
+
+      /* Top filter pills */
+      .filter-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          padding: 6px 12px;
+          border: 1px solid var(--border);
+          border-radius: 999px;
+          background: var(--panel);
+          text-decoration: none;
+          cursor: pointer;
+          user-select: none;
+          color: var(--fg);
+      }
+
+      .filter-pill.ok {
+          color: #b9f6ca;
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+          background: color-mix(in srgb, var(--ok) 18%, #000);
+      }
+
+      .filter-pill.info {
+          color: #b3d9ff;
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+          background: var(--info-bg);
+      }
+
+      .filter-pill.err {
+          color: #ff9aa0;
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+          background: var(--err-bg);
+      }
+
+      .filter-pill.all {
+          color: #d7dbe0;
+          border-color: var(--border);
+          background: var(--panel);
+      }
+
+      .filter-pill[aria-disabled='true'] {
+          cursor: default;
+          text-decoration: none;
+      }
+
+      .filter-pill:focus,
+      .filter-pill:active {
+          outline: none;
+          box-shadow: none;
+      }
+
+      /* Selected top pill ring via :target */
+      #filter-all:target ~ header .filter-pill[data-k='all'],
+      #filter-errors:target ~ header .filter-pill[data-k='errors'],
+      #filter-infos:target ~ header .filter-pill[data-k='infos'],
+      #filter-story-errors:target ~ header .filter-pill[data-k='story-errors'],
+      #filter-story-warnings:target ~ header .filter-pill[data-k='story-warnings'],
+      #filter-no-api:target ~ header .filter-pill[data-k='no-api'],
+      #filter-doc-errors:target ~ header .filter-pill[data-k='docs'],
+      #filter-docs:target ~ header .filter-pill[data-k='docs'] {
+          box-shadow: 0 0 0 var(--active-ring) currentColor;
+          border-color: currentColor;
+      }
+
+      /* Hidden targets for filtering */
+      #filter-all,
+      #filter-errors,
+      #filter-infos,
+      #filter-story-errors,
+      #filter-story-warnings,
+      #filter-no-api,
+      #filter-doc-errors,
+      #filter-docs {
+          display: none;
+      }
+
+      main {
+          padding: 36px 0 40px;
+      }
+
+      .grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 18px;
+      }
+
+      /* one card per row */
+
+      .card {
+          border: 1px solid var(--border);
+          background: var(--panel);
+          border-radius: 14px;
+          padding: 14px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          /* Keep a deep-linked card clear of the sticky header when scrolled into view */
+          scroll-margin-top: 110px;
+      }
+
+      /* Highlight the card deep-linked via components.html#<manifest-id> */
+      .card:target {
+          box-shadow: 0 0 0 2px var(--info);
+          border-color: var(--info);
+      }
+
+      .head {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+      }
+
+      .title {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+      }
+
+      .title h2 {
+          font-size: 16px;
+          margin: 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+      }
+
+      .meta {
+          font-size: 12px;
+          color: var(--muted);
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+      }
+
+      .kv {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+      }
+
+      .chip {
+          font-size: 12px;
+          padding: 4px 8px;
+          border-radius: 999px;
+          background: var(--chip);
+          border: 1px solid var(--border);
+      }
+
+      .hint {
+          color: var(--muted);
+          font-size: 12px;
+      }
+
+      .badges {
+          display: flex;
+          gap: 8px;
+          flex-wrap: wrap;
+      }
+
+      /* Per-card badges: labels become toggles when clickable */
+      .badge {
+          font-size: 12px;
+          padding: 3px 8px;
+          border-radius: 999px;
+          border: 1px solid var(--border);
+          background: var(--chip);
+          color: #d7dbe0;
+      }
+
+      .badge.ok {
+          color: #b9f6ca;
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+      }
+
+      .badge.info {
+          color: #b3d9ff;
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+      }
+
+      .badge.err {
+          color: #ff9aa0;
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+      }
+
+      .snippet-warning {
+          margin-top: 8px;
+          padding: 8px 10px;
+          border-radius: 8px;
+          border: 1px solid color-mix(in srgb, var(--info) 45%, var(--border));
+          background: var(--info-bg);
+          color: #b3d9ff;
+          font-size: 12px;
+      }
+
+      .as-toggle {
+          cursor: pointer;
+      }
+
+      /* 1px ring on active toggle */
+      .tg-err:checked + label.as-toggle,
+      .tg-info:checked + label.as-toggle,
+      .tg-stories:checked + label.as-toggle,
+      .tg-docs:checked + label.as-toggle,
+      .tg-subcomponents:checked + label.as-toggle,
+      .tg-content:checked + label.as-toggle,
+      .tg-props:checked + label.as-toggle {
+          box-shadow: 0 0 0 var(--active-ring) currentColor;
+          border-color: currentColor;
+      }
+
+      /* Panels: hidden by default, shown when respective toggle checked */
+      .panels {
+          display: grid;
+          gap: 10px;
+      }
+
+      .panel {
+          display: none;
+      }
+
+      .tg-err:checked ~ .panels .panel-err {
+          display: grid;
+      }
+
+      .tg-info:checked ~ .panels .panel-info {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-stories:checked ~ .panels .panel-stories {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-docs:checked ~ .panels .panel-docs {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-subcomponents:checked ~ .panels .panel-subcomponents {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-content:checked ~ .panels .panel-content {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-props:checked ~ .panels .panel-props {
+          display: grid;
+      }
+
+      /* Colored notes for API error + info */
+      .note {
+          padding: 12px;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+      }
+
+      .note.err {
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+          background: var(--err-bg);
+          color: #ffd1d4;
+      }
+
+      .note.info {
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+          background: var(--info-bg);
+          color: #d6e8ff;
+      }
+
+      .note.ok {
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+          background: var(--ok-bg);
+          color: var(--fg);
+      }
+
+      .note-title {
+          font-weight: 600;
+          margin-bottom: 6px;
+      }
+
+      .note-body {
+          white-space: normal;
+      }
+
+      /* Story error cards */
+      .ex {
+          padding: 10px;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          background: #0f131b;
+      }
+
+      .ex.err {
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+      }
+
+      .row {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          flex-wrap: wrap;
+      }
+
+      .status-dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          display: inline-block;
+      }
+
+      .dot-ok {
+          background: var(--ok);
+      }
+
+      .dot-err {
+          background: var(--err);
+      }
+
+      .ex-name {
+          font-weight: 600;
+      }
+
+      /* Error groups (visible in errors filter) */
+      .error-groups {
+          display: none;
+          margin-bottom: 16px;
+      }
+
+      .group {
+          border: 1px solid var(--border);
+          background: var(--panel);
+          border-radius: 14px;
+          overflow: hidden;
+      }
+
+      .group + .group {
+          margin-top: 12px;
+      }
+
+      .group-header {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 12px 14px;
+          cursor: pointer;
+          border-bottom: 1px solid var(--border);
+      }
+
+      .group-header:hover {
+          background: #141722;
+      }
+
+      .group-title {
+          font-weight: 600;
+          flex: 1;
+      }
+
+      .group-count {
+          font-size: 12px;
+          color: var(--muted);
+      }
+
+      .group-cards {
+          display: none;
+          padding: 12px;
+      }
+
+      .group .card {
+          margin: 12px 0;
+      }
+
+      .group .card:first-child {
+          margin-top: 0;
+      }
+
+      .group .card:last-child {
+          margin-bottom: 0;
+      }
+
+      /* caret rotation */
+      .group-tg:checked + label .caret {
+          transform: rotate(90deg);
+      }
+
+      .caret {
+          transition: transform 0.15s ease;
+      }
+
+      /* toggle body */
+      .group-tg:checked ~ .group-cards {
+          display: block;
+      }
+
+      /* CSS-only filtering of cards via top pills */
+      #filter-errors:target ~ main .card:not(.has-error):not(.has-story-error) {
+          display: none;
+      }
+
+      #filter-infos:target ~ main .card:not(.has-info) {
+          display: none;
+      }
+
+      #filter-story-errors:target ~ main .card:not(.has-story-error) {
+          display: none;
+      }
+
+      #filter-story-warnings:target ~ main .card:not(.has-story-warning) {
+          display: none;
+      }
+
+      #filter-no-api:target ~ main .card:not(.missing-api) {
+          display: none;
+      }
+
+      #filter-doc-errors:target ~ main .card:not(.has-doc-error) {
+          display: none;
+      }
+
+      #filter-docs:target ~ main .card:has(> .tg-docs),
+      #filter-docs:target ~ main .card.is-doc {
+          display: block;
+      }
+
+      #filter-docs:target ~ main .card:not(:has(> .tg-docs)):not(.is-doc) {
+          display: none;
+      }
+
+      #filter-all:target ~ main .card {
+          display: block;
+      }
+
+      /* In errors view, hide standalone component-error cards in the regular grid (they will appear in groups) */
+      #filter-errors:target ~ main .grid .card.has-error {
+          display: none;
+      }
+
+      /* Show grouped section only in errors view */
+      #filter-errors:target ~ main .error-groups {
+          display: block;
+      }
+
+      /* Section titles */
+      .section-title {
+          font-size: 16px;
+          font-weight: 600;
+          color: var(--muted);
+          margin: 24px 0 12px;
+          padding-bottom: 8px;
+          border-bottom: 1px solid var(--border);
+      }
+      .section-title:first-child {
+          margin-top: 0;
+      }
+
+      /* When a toggle is checked, show the corresponding panel */
+      .card > .tg-err:checked ~ .panels .panel-err {
+          display: grid;
+      }
+      
+      .card > .tg-info:checked ~ .panels .panel-info {
+          display: grid;
+      }
+      
+      .card > .tg-stories:checked ~ .panels .panel-stories {
+          display: grid;
+      }
+
+      .card > .tg-docs:checked ~ .panels .panel-docs {
+          display: grid;
+      }
+
+      .card > .tg-subcomponents:checked ~ .panels .panel-subcomponents {
+          display: grid;
+      }
+
+      .card > .tg-content:checked ~ .panels .panel-content {
+          display: grid;
+      }
+
+      /* Add vertical spacing around panels only when any panel is visible */
+      .card > .tg-err:checked ~ .panels,
+      .card > .tg-info:checked ~ .panels,
+      .card > .tg-stories:checked ~ .panels,
+      .card > .tg-docs:checked ~ .panels,
+      .card > .tg-subcomponents:checked ~ .panels,
+      .card > .tg-content:checked ~ .panels,
+      .card > .tg-props:checked ~ .panels {
+          margin: 10px 0;
+      }
+
+      /* Optional: a subtle 1px ring on the active badge, using :has() if available */
+      @supports selector(.card:has(.tg-err:checked)) {
+          .card:has(.tg-err:checked) label[for$='-err'],
+          .card:has(.tg-info:checked) label[for$='-info'],
+          .card:has(.tg-stories:checked) label[for$='-stories'],
+          .card:has(.tg-docs:checked) label[for$='-docs'],
+          .card:has(.tg-subcomponents:checked) label[for$='-subcomponents'],
+          .card:has(.tg-content:checked) label[for$='-content'],
+          .card:has(.tg-props:checked) label[for$='-props'] {
+              box-shadow: 0 0 0 1px currentColor;
+              border-color: currentColor;
+          }
+      }
+
+      /* Wrap long lines in code blocks at ~120 characters */
+      pre, code {
+          font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      }
+      pre {
+          white-space: pre-wrap;
+          overflow-wrap: anywhere;
+          word-break: break-word;
+          overflow-x: auto; /* fallback for extremely long tokens */
+          margin: 8px 0 0;
+      }
+      pre > code {
+          display: block;
+          white-space: inherit;
+          overflow-wrap: inherit;
+          word-break: inherit;
+          inline-size: min(100%, 120ch);
+      }
+
+      /* MDX content container for docs */
+      .mdx-content {
+          background: #0f131b;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          padding: 12px;
+          max-height: 400px;
+          overflow-y: auto;
+          margin-top: 8px;
+      }
+  </style>
+</head>
+<body>
+<!-- Hidden targets for the top-level filters -->
+<span id="filter-all"></span>
+<span id="filter-errors"></span>
+<span id="filter-infos"></span>
+<span id="filter-story-errors"></span>
+<span id="filter-story-warnings"></span>
+<span id="filter-no-api"></span>
+<span id="filter-doc-errors"></span>
+<span id="filter-docs"></span>
+<header>
+  <div class="wrap">
+    <h1>Manifest Debugger</h1>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">1/3 API error</a><a class="filter-pill info" data-k="infos" href="#filter-infos">3/3 infos</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">3/9 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">1/9 incomplete snippets</a></div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <div class="note ok" style="margin-bottom: 16px;">
+              Using <code>react-component-meta</code>. Generation took <strong>0.0s</strong>.
+            </div>
+    <h2 class="section-title">Components</h2>
+    <div class="grid" role="list">
+      
+<article
+  id="components-contentfulslideout"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ContentfulSlideout">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ContentfulSlideout</h2>
+      <div class="badges">
+        <label for="c-0-components-contentfulslideout-props" class="badge ok as-toggle">7 prop types</label>
+        <label for="c-0-components-contentfulslideout-info" class="badge info as-toggle">1 info</label>
+        <label for="c-0-components-contentfulslideout-stories" class="badge ok as-toggle">4 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/slideout/ContentfulSlideout.stories.tsx">components-contentfulslideout · ./src/components/slideout/ContentfulSlideout.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-0-components-contentfulslideout-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-0-components-contentfulslideout-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-0-components-contentfulslideout-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">7 prop types</span>
+            </div>
+            <pre><code>Component: src/components/slideout/ContentfulSlideout.tsx::ContentfulSlideout</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>entry: ContentfulEntry | null
+
+isOpen: boolean
+
+onClose: () =&gt; void
+
+onPreview?: (entry: ContentfulEntry) =&gt; void
+
+onPublish?: (entry: ContentfulEntry) =&gt; void
+
+onSave?: (entry: ContentfulEntry) =&gt; void
+
+readOnly?: boolean = false</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { ContentfulSlideout } from 'contentful-slideout';
+import { action } from 'storybook/actions';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Superhero</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Superhero = () =&gt; &lt;div
+  style={{
+    height: &#39;100vh&#39;,
+    position: &#39;relative&#39;,
+    backgroundColor: &#39;#f5f5f5&#39;,
+  }}
+&gt;
+  &lt;div style={{ padding: &#39;2rem&#39; }}&gt;
+    &lt;h1 style={{ fontSize: &#39;2rem&#39;, marginBottom: &#39;1rem&#39;, color: &#39;#333&#39; }}&gt;
+      🎮 Fun Content Management
+    &lt;/h1&gt;
+    &lt;p style={{ marginBottom: &#39;2rem&#39;, color: &#39;#666&#39; }}&gt;
+      Managing superheroes and pizza! The slideout appears from the left.
+    &lt;/p&gt;
+  &lt;/div&gt;
+  &lt;ContentfulSlideout
+    isOpen
+    entry={{
+      sys: {
+        id: &#39;hero-001&#39;,
+        contentType: {
+          sys: { id: &#39;superhero&#39; },
+          name: &#39;Superhero Character&#39;,
+        },
+        createdAt: &#39;2024-01-15T09:00:00Z&#39;,
+        updatedAt: &#39;2024-01-20T14:30:00Z&#39;,
+        publishedAt: &#39;2024-01-18T10:00:00Z&#39;,
+        version: 12,
+      },
+      sections: [
+        {
+          id: &#39;basicInfo&#39;,
+          title: &#39;Hero Identity&#39;,
+          collapsible: false,
+          fields: [
+            {
+              id: &#39;heroName&#39;,
+              name: &#39;Hero Name&#39;,
+              type: &#39;text&#39;,
+              value: &#39;Captain Cosmic&#39;,
+              required: true,
+              maxLength: 50,
+              placeholder: &#39;Enter superhero name&#39;,
+            },
+            {
+              id: &#39;realName&#39;,
+              name: &#39;Secret Identity&#39;,
+              type: &#39;text&#39;,
+              value: &#39;Dr. Sarah Chen&#39;,
+              required: true,
+              maxLength: 100,
+              helpText: &quot;The hero&#39;s real name (classified)&quot;,
+            },
+            {
+              id: &#39;origin&#39;,
+              name: &#39;Origin Story&#39;,
+              type: &#39;textarea&#39;,
+              value:
+                &#39;Gained cosmic powers after being exposed to a mysterious meteor during a deep space research mission.&#39;,
+              required: true,
+              maxLength: 500,
+              placeholder: &#39;How did they get their powers?&#39;,
+            },
+          ],
+        },
+        {
+          id: &#39;powers&#39;,
+          title: &#39;Powers &amp; Abilities&#39;,
+          collapsible: true,
+          defaultCollapsed: false,
+          fields: [
+            {
+              id: &#39;primaryPower&#39;,
+              name: &#39;Primary Power&#39;,
+              type: &#39;select&#39;,
+              value: &#39;Cosmic Energy Manipulation&#39;,
+              required: true,
+              options: [
+                &#39;Super Strength&#39;,
+                &#39;Flight&#39;,
+                &#39;Telepathy&#39;,
+                &#39;Cosmic Energy Manipulation&#39;,
+                &#39;Time Control&#39;,
+              ],
+            },
+            {
+              id: &#39;powerLevel&#39;,
+              name: &#39;Power Level (1-100)&#39;,
+              type: &#39;number&#39;,
+              value: 85,
+              required: true,
+              helpText: &#39;Overall power rating&#39;,
+            },
+            {
+              id: &#39;canFly&#39;,
+              name: &#39;Can Fly&#39;,
+              type: &#39;boolean&#39;,
+              value: true,
+              required: false,
+            },
+          ],
+        },
+      ],
+      metadata: {
+        tags: [&#39;superhero&#39;, &#39;cosmic&#39;, &#39;space&#39;],
+        status: &#39;published&#39;,
+      },
+    }}
+    readOnly={false}
+    onClose={action(&#39;slideout-closed&#39;)}
+    onSave={action(&#39;entry-saved&#39;)}
+    onPublish={action(&#39;entry-published&#39;)}
+    onPreview={action(&#39;entry-previewed&#39;)}
+  /&gt;
+&lt;/div&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Pizza</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Pizza = () =&gt; &lt;div
+  style={{
+    height: &#39;100vh&#39;,
+    position: &#39;relative&#39;,
+    backgroundColor: &#39;#f5f5f5&#39;,
+  }}
+&gt;
+  &lt;div style={{ padding: &#39;2rem&#39; }}&gt;
+    &lt;h1 style={{ fontSize: &#39;2rem&#39;, marginBottom: &#39;1rem&#39;, color: &#39;#333&#39; }}&gt;
+      🎮 Fun Content Management
+    &lt;/h1&gt;
+    &lt;p style={{ marginBottom: &#39;2rem&#39;, color: &#39;#666&#39; }}&gt;
+      Managing superheroes and pizza! The slideout appears from the left.
+    &lt;/p&gt;
+  &lt;/div&gt;
+  &lt;ContentfulSlideout
+    isOpen
+    entry={{
+      sys: {
+        id: &#39;pizza-supreme&#39;,
+        contentType: {
+          sys: { id: &#39;menuItem&#39; },
+          name: &#39;Pizza Menu Item&#39;,
+        },
+        createdAt: &#39;2024-01-12T11:00:00Z&#39;,
+        updatedAt: &#39;2024-01-22T16:20:00Z&#39;,
+        version: 5,
+      },
+      sections: [
+        {
+          id: &#39;pizzaBasics&#39;,
+          title: &#39;Pizza Details&#39;,
+          collapsible: false,
+          fields: [
+            {
+              id: &#39;name&#39;,
+              name: &#39;Pizza Name&#39;,
+              type: &#39;text&#39;,
+              value: &#39;The Supreme Overlord&#39;,
+              required: true,
+              maxLength: 50,
+              placeholder: &#39;Enter pizza name&#39;,
+            },
+            {
+              id: &#39;description&#39;,
+              name: &#39;Description&#39;,
+              type: &#39;textarea&#39;,
+              value:
+                &#39;A legendary pizza loaded with pepperoni, sausage, mushrooms, peppers, and extra cheese!&#39;,
+              required: true,
+              maxLength: 300,
+            },
+            {
+              id: &#39;category&#39;,
+              name: &#39;Category&#39;,
+              type: &#39;select&#39;,
+              value: &#39;Specialty Pizza&#39;,
+              required: true,
+              options: [&#39;Classic&#39;, &#39;Specialty Pizza&#39;, &#39;Vegetarian&#39;, &#39;Vegan&#39;],
+            },
+          ],
+        },
+        {
+          id: &#39;pricing&#39;,
+          title: &#39;Pricing&#39;,
+          collapsible: true,
+          defaultCollapsed: false,
+          fields: [
+            {
+              id: &#39;price&#39;,
+              name: &#39;Price (USD)&#39;,
+              type: &#39;number&#39;,
+              value: 22.99,
+              required: true,
+            },
+            {
+              id: &#39;available&#39;,
+              name: &#39;Currently Available&#39;,
+              type: &#39;boolean&#39;,
+              value: true,
+              required: true,
+            },
+          ],
+        },
+      ],
+      metadata: {
+        tags: [&#39;pizza&#39;, &#39;specialty&#39;, &#39;popular&#39;],
+        status: &#39;published&#39;,
+      },
+    }}
+    readOnly={false}
+    onClose={action(&#39;slideout-closed&#39;)}
+    onSave={action(&#39;entry-saved&#39;)}
+    onPublish={action(&#39;entry-published&#39;)}
+    onPreview={action(&#39;entry-previewed&#39;)}
+  /&gt;
+&lt;/div&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Read Only</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const ReadOnly = () =&gt; &lt;div
+  style={{
+    height: &#39;100vh&#39;,
+    position: &#39;relative&#39;,
+    backgroundColor: &#39;#f5f5f5&#39;,
+  }}
+&gt;
+  &lt;div style={{ padding: &#39;2rem&#39; }}&gt;
+    &lt;h1 style={{ fontSize: &#39;2rem&#39;, marginBottom: &#39;1rem&#39;, color: &#39;#333&#39; }}&gt;
+      🎮 Fun Content Management
+    &lt;/h1&gt;
+    &lt;p style={{ marginBottom: &#39;2rem&#39;, color: &#39;#666&#39; }}&gt;
+      Managing superheroes and pizza! The slideout appears from the left.
+    &lt;/p&gt;
+  &lt;/div&gt;
+  &lt;ContentfulSlideout
+    isOpen
+    entry={{
+      sys: {
+        id: &#39;hero-001&#39;,
+        contentType: {
+          sys: { id: &#39;superhero&#39; },
+          name: &#39;Superhero Character&#39;,
+        },
+        createdAt: &#39;2024-01-15T09:00:00Z&#39;,
+        updatedAt: &#39;2024-01-20T14:30:00Z&#39;,
+        publishedAt: &#39;2024-01-18T10:00:00Z&#39;,
+        version: 12,
+      },
+      sections: [
+        {
+          id: &#39;basicInfo&#39;,
+          title: &#39;Hero Identity&#39;,
+          collapsible: false,
+          fields: [
+            {
+              id: &#39;heroName&#39;,
+              name: &#39;Hero Name&#39;,
+              type: &#39;text&#39;,
+              value: &#39;Captain Cosmic&#39;,
+              required: true,
+              maxLength: 50,
+              placeholder: &#39;Enter superhero name&#39;,
+            },
+            {
+              id: &#39;realName&#39;,
+              name: &#39;Secret Identity&#39;,
+              type: &#39;text&#39;,
+              value: &#39;Dr. Sarah Chen&#39;,
+              required: true,
+              maxLength: 100,
+              helpText: &quot;The hero&#39;s real name (classified)&quot;,
+            },
+            {
+              id: &#39;origin&#39;,
+              name: &#39;Origin Story&#39;,
+              type: &#39;textarea&#39;,
+              value:
+                &#39;Gained cosmic powers after being exposed to a mysterious meteor during a deep space research mission.&#39;,
+              required: true,
+              maxLength: 500,
+              placeholder: &#39;How did they get their powers?&#39;,
+            },
+          ],
+        },
+        {
+          id: &#39;powers&#39;,
+          title: &#39;Powers &amp; Abilities&#39;,
+          collapsible: true,
+          defaultCollapsed: false,
+          fields: [
+            {
+              id: &#39;primaryPower&#39;,
+              name: &#39;Primary Power&#39;,
+              type: &#39;select&#39;,
+              value: &#39;Cosmic Energy Manipulation&#39;,
+              required: true,
+              options: [
+                &#39;Super Strength&#39;,
+                &#39;Flight&#39;,
+                &#39;Telepathy&#39;,
+                &#39;Cosmic Energy Manipulation&#39;,
+                &#39;Time Control&#39;,
+              ],
+            },
+            {
+              id: &#39;powerLevel&#39;,
+              name: &#39;Power Level (1-100)&#39;,
+              type: &#39;number&#39;,
+              value: 85,
+              required: true,
+              helpText: &#39;Overall power rating&#39;,
+            },
+            {
+              id: &#39;canFly&#39;,
+              name: &#39;Can Fly&#39;,
+              type: &#39;boolean&#39;,
+              value: true,
+              required: false,
+            },
+          ],
+        },
+      ],
+      metadata: {
+        tags: [&#39;superhero&#39;, &#39;cosmic&#39;, &#39;space&#39;],
+        status: &#39;published&#39;,
+      },
+    }}
+    readOnly
+    onClose={action(&#39;slideout-closed&#39;)}
+    onSave={action(&#39;entry-saved&#39;)}
+    onPublish={action(&#39;entry-published&#39;)}
+    onPreview={action(&#39;entry-previewed&#39;)}
+  /&gt;
+&lt;/div&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Interactive</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Interactive = () =&gt; {
+  const [isOpen, setIsOpen] = React.useState(false)
+  const [currentEntry, setCurrentEntry] =
+    React.useState&lt;ContentfulEntry&gt;(mockSuperheroEntry)
+
+  return (
+    &lt;div
+      style={{
+        height: &#39;100vh&#39;,
+        position: &#39;relative&#39;,
+        backgroundColor: &#39;#f5f5f5&#39;,
+      }}
+    &gt;
+      &lt;div style={{ padding: &#39;2rem&#39; }}&gt;
+        &lt;h1 style={{ fontSize: &#39;2rem&#39;, marginBottom: &#39;1rem&#39;, color: &#39;#333&#39; }}&gt;
+          🎮 Interactive Demo
+        &lt;/h1&gt;
+        &lt;div style={{ display: &#39;flex&#39;, gap: &#39;1rem&#39;, marginBottom: &#39;2rem&#39; }}&gt;
+          &lt;button
+            style={{
+              background: &#39;#8b5cf6&#39;,
+              color: &#39;white&#39;,
+              border: &#39;none&#39;,
+              padding: &#39;1rem 1.5rem&#39;,
+              borderRadius: &#39;8px&#39;,
+              cursor: &#39;pointer&#39;,
+            }}
+            onClick={() =&gt; {
+              setCurrentEntry(mockSuperheroEntry)
+              setIsOpen(true)
+            }}
+          &gt;
+            🦸‍♀️ Edit Superhero
+          &lt;/button&gt;
+          &lt;button
+            style={{
+              background: &#39;#f97316&#39;,
+              color: &#39;white&#39;,
+              border: &#39;none&#39;,
+              padding: &#39;1rem 1.5rem&#39;,
+              borderRadius: &#39;8px&#39;,
+              cursor: &#39;pointer&#39;,
+            }}
+            onClick={() =&gt; {
+              setCurrentEntry(mockPizzaEntry)
+              setIsOpen(true)
+            }}
+          &gt;
+            🍕 Edit Pizza
+          &lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;ContentfulSlideout
+        isOpen={isOpen}
+        entry={currentEntry}
+        onClose={() =&gt; setIsOpen(false)}
+        onSave={action(&#39;entry-saved&#39;)}
+        onPublish={action(&#39;entry-published&#39;)}
+        onPreview={action(&#39;entry-previewed&#39;)}
+      /&gt;
+    &lt;/div&gt;
+  )
+};</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="components-flexibleslideout"
+  class="card 
+  no-error
+  has-info
+  has-story-error
+  has-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="FlexibleSlideout">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> FlexibleSlideout</h2>
+      <div class="badges">
+        <label for="c-1-components-flexibleslideout-props" class="badge ok as-toggle">6 prop types</label>
+        <label for="c-1-components-flexibleslideout-info" class="badge info as-toggle">1 info</label>
+        <label for="c-1-components-flexibleslideout-stories" class="badge err as-toggle">3/4 story errors · 1 incomplete</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/slideout/FlexibleSlideout.stories.tsx">components-flexibleslideout · ./src/components/slideout/FlexibleSlideout.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-1-components-flexibleslideout-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-1-components-flexibleslideout-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-1-components-flexibleslideout-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">6 prop types</span>
+            </div>
+            <pre><code>Component: src/components/slideout/FlexibleSlideout.tsx::FlexibleSlideout</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>data: SlideoutEntry
+
+entryType: SlideoutEntryType
+
+isOpen: boolean
+
+onClose: () =&gt; void
+
+props?: Record&lt;string, any&gt; = {}
+
+viewMode?: &quot;desktop&quot; | &quot;tablet&quot; | &quot;mobile&quot; = &#39;desktop&#39;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+            <div class="note err">
+              <div class="row">
+                <span class="ex-name">Author</span>
+                <span class="badge err">story error</span>
+                
+              </div>
+              
+              
+              
+              
+              <pre><code>Expected render to be an arrow function or function expression
+src/components/slideout/FlexibleSlideout.stories.tsx: (151:10)
+&gt; 151 |   render: BlogPost.render,
+      |           ^</code></pre>
+            </div>
+            <div class="note err">
+              <div class="row">
+                <span class="ex-name">Mobile View</span>
+                <span class="badge err">story error</span>
+                
+              </div>
+              
+              
+              
+              
+              <pre><code>Expected render to be an arrow function or function expression
+src/components/slideout/FlexibleSlideout.stories.tsx: (164:10)
+&gt; 164 |   render: BlogPost.render,
+      |           ^</code></pre>
+            </div>
+            <div class="note err">
+              <div class="row">
+                <span class="ex-name">With Real Contentful Data</span>
+                <span class="badge err">story error</span>
+                
+              </div>
+              
+              
+              
+              
+              <pre><code>Expected render to be an arrow function or function expression
+src/components/slideout/FlexibleSlideout.stories.tsx: (196:10)
+&gt; 196 |   render: BlogPost.render,
+      |           ^</code></pre>
+            </div>
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { FlexibleSlideout } from 'contentful-slideout';
+import { action } from 'storybook/actions';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Blog Post</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>const BlogPost = args =&gt; (
+  &lt;div style={{ height: &#39;100vh&#39;, position: &#39;relative&#39; }}&gt;
+    &lt;div
+      style={{
+        padding: &#39;2rem&#39;,
+        background: &#39;linear-gradient(135deg, #667eea 0%, #764ba2 100%)&#39;,
+        height: &#39;100%&#39;,
+        color: &#39;white&#39;,
+      }}
+    &gt;
+      &lt;h1 style={{ fontSize: &#39;2rem&#39;, marginBottom: &#39;1rem&#39; }}&gt;
+        Demo Application
+      &lt;/h1&gt;
+      &lt;p style={{ marginBottom: &#39;1rem&#39; }}&gt;
+        This simulates your main application. The slideout appears on top.
+      &lt;/p&gt;
+      &lt;button
+        style={{
+          background: &#39;#fff&#39;,
+          color: &#39;#333&#39;,
+          padding: &#39;0.5rem 1rem&#39;,
+          border: &#39;none&#39;,
+          borderRadius: &#39;0.5rem&#39;,
+          cursor: &#39;pointer&#39;,
+        }}
+        onClick={action(&#39;content-clicked&#39;)}
+      &gt;
+        Click to view content
+      &lt;/button&gt;
+    &lt;/div&gt;
+    &lt;FlexibleSlideout {...(args as any)} /&gt;
+  &lt;/div&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `entryTypes` could not be resolved statically.</div>
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="welcome"
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Welcome">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> Welcome</h2>
+      <div class="badges">
+        <label for="c-2-welcome-err" class="badge err as-toggle">API error</label>
+        <label for="c-2-welcome-info" class="badge info as-toggle">1 info</label>
+        <label for="c-2-welcome-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./stories/Welcome.stories.tsx">welcome · ./stories/Welcome.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-2-welcome-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-2-welcome-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-2-welcome-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>No component file found for the &quot;Welcome&quot; component.
+stories/Welcome.stories.tsx: (18:0)
+&gt; 18 | const meta: Meta&lt;typeof Welcome&gt; = {
+     | ^
+
+./stories/Welcome.stories.tsx:
+import type { Meta, StoryObj } from &#39;@storybook/react&#39;
+import React from &#39;react&#39;
+
+const Welcome = () =&gt; {
+  return (
+    &lt;div style={{ maxWidth: &#39;600px&#39;, margin: &#39;0 auto&#39;, padding: &#39;2rem&#39; }}&gt;
+      &lt;h1 style={{ fontSize: &#39;2rem&#39;, fontWeight: &#39;bold&#39;, marginBottom: &#39;1rem&#39; }}&gt;
+        Welcome to Storybook!
+      &lt;/h1&gt;
+      &lt;p style={{ color: &#39;#666&#39;, lineHeight: &#39;1.6&#39; }}&gt;
+        This is your Storybook for the FlexibleSlideout component.
+        Once this loads successfully, we can add the slideout stories.
+      &lt;/p&gt;
+    &lt;/div&gt;
+  )
+}
+
+const meta: Meta&lt;typeof Welcome&gt; = {
+  title: &#39;Welcome&#39;,
+  component: Welcome,
+  parameters: {
+    layout: &#39;centered&#39;,
+  },
+}
+
+export default meta
+type Story = StoryObj&lt;typeof meta&gt;
+
+export const Default: Story = {}
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Welcome } from 'contentful-slideout';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; &lt;Welcome /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+    </div>
+    <div class="error-groups" role="region" aria-label="API error groups">
+        <section class="group">
+          <input id="no-component-import-found-toggle" class="group-tg" type="checkbox" hidden />
+          <label for="no-component-import-found-toggle" class="group-header">
+            <span class="caret">▸</span>
+            <span class="group-title">No component import found</span>
+            <span class="group-count">1</span>
+          </label>
+          <div class="group-cards">
+<article
+  
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Welcome">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> Welcome</h2>
+      <div class="badges">
+        <label for="c-error-0-welcome-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-0-welcome-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-0-welcome-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./stories/Welcome.stories.tsx">welcome · ./stories/Welcome.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-error-0-welcome-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-0-welcome-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-0-welcome-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>No component file found for the &quot;Welcome&quot; component.
+stories/Welcome.stories.tsx: (18:0)
+&gt; 18 | const meta: Meta&lt;typeof Welcome&gt; = {
+     | ^
+
+./stories/Welcome.stories.tsx:
+import type { Meta, StoryObj } from &#39;@storybook/react&#39;
+import React from &#39;react&#39;
+
+const Welcome = () =&gt; {
+  return (
+    &lt;div style={{ maxWidth: &#39;600px&#39;, margin: &#39;0 auto&#39;, padding: &#39;2rem&#39; }}&gt;
+      &lt;h1 style={{ fontSize: &#39;2rem&#39;, fontWeight: &#39;bold&#39;, marginBottom: &#39;1rem&#39; }}&gt;
+        Welcome to Storybook!
+      &lt;/h1&gt;
+      &lt;p style={{ color: &#39;#666&#39;, lineHeight: &#39;1.6&#39; }}&gt;
+        This is your Storybook for the FlexibleSlideout component.
+        Once this loads successfully, we can add the slideout stories.
+      &lt;/p&gt;
+    &lt;/div&gt;
+  )
+}
+
+const meta: Meta&lt;typeof Welcome&gt; = {
+  title: &#39;Welcome&#39;,
+  component: Welcome,
+  parameters: {
+    layout: &#39;centered&#39;,
+  },
+}
+
+export default meta
+type Story = StoryObj&lt;typeof meta&gt;
+
+export const Default: Story = {}
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Welcome } from 'contentful-slideout';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; &lt;Welcome /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article></div>
+        </section>
+      </div>
+    
+    
+  </div>
+</main>
+</body>
+</html>  

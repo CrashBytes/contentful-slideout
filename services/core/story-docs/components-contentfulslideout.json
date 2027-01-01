@@ -1,0 +1,222 @@
+{
+  "components": {
+    "components-contentfulslideout": {
+      "id": "components-contentfulslideout",
+      "name": "ContentfulSlideout",
+      "path": "./src/components/slideout/ContentfulSlideout.stories.tsx",
+      "import": "import { ContentfulSlideout } from 'contentful-slideout';\nimport { action } from 'storybook/actions';",
+      "stories": {
+        "components-contentfulslideout--superhero": {
+          "id": "components-contentfulslideout--superhero",
+          "name": "Superhero",
+          "snippet": "const Superhero = () => <div\n  style={{\n    height: '100vh',\n    position: 'relative',\n    backgroundColor: '#f5f5f5',\n  }}\n>\n  <div style={{ padding: '2rem' }}>\n    <h1 style={{ fontSize: '2rem', marginBottom: '1rem', color: '#333' }}>\n      🎮 Fun Content Management\n    </h1>\n    <p style={{ marginBottom: '2rem', color: '#666' }}>\n      Managing superheroes and pizza! The slideout appears from the left.\n    </p>\n  </div>\n  <ContentfulSlideout\n    isOpen\n    entry={{\n      sys: {\n        id: 'hero-001',\n        contentType: {\n          sys: { id: 'superhero' },\n          name: 'Superhero Character',\n        },\n        createdAt: '2024-01-15T09:00:00Z',\n        updatedAt: '2024-01-20T14:30:00Z',\n        publishedAt: '2024-01-18T10:00:00Z',\n        version: 12,\n      },\n      sections: [\n        {\n          id: 'basicInfo',\n          title: 'Hero Identity',\n          collapsible: false,\n          fields: [\n            {\n              id: 'heroName',\n              name: 'Hero Name',\n              type: 'text',\n              value: 'Captain Cosmic',\n              required: true,\n              maxLength: 50,\n              placeholder: 'Enter superhero name',\n            },\n            {\n              id: 'realName',\n              name: 'Secret Identity',\n              type: 'text',\n              value: 'Dr. Sarah Chen',\n              required: true,\n              maxLength: 100,\n              helpText: \"The hero's real name (classified)\",\n            },\n            {\n              id: 'origin',\n              name: 'Origin Story',\n              type: 'textarea',\n              value:\n                'Gained cosmic powers after being exposed to a mysterious meteor during a deep space research mission.',\n              required: true,\n              maxLength: 500,\n              placeholder: 'How did they get their powers?',\n            },\n          ],\n        },\n        {\n          id: 'powers',\n          title: 'Powers & Abilities',\n          collapsible: true,\n          defaultCollapsed: false,\n          fields: [\n            {\n              id: 'primaryPower',\n              name: 'Primary Power',\n              type: 'select',\n              value: 'Cosmic Energy Manipulation',\n              required: true,\n              options: [\n                'Super Strength',\n                'Flight',\n                'Telepathy',\n                'Cosmic Energy Manipulation',\n                'Time Control',\n              ],\n            },\n            {\n              id: 'powerLevel',\n              name: 'Power Level (1-100)',\n              type: 'number',\n              value: 85,\n              required: true,\n              helpText: 'Overall power rating',\n            },\n            {\n              id: 'canFly',\n              name: 'Can Fly',\n              type: 'boolean',\n              value: true,\n              required: false,\n            },\n          ],\n        },\n      ],\n      metadata: {\n        tags: ['superhero', 'cosmic', 'space'],\n        status: 'published',\n      },\n    }}\n    readOnly={false}\n    onClose={action('slideout-closed')}\n    onSave={action('entry-saved')}\n    onPublish={action('entry-published')}\n    onPreview={action('entry-previewed')}\n  />\n</div>;",
+          "template": [
+            "const Superhero = () => <div\n  style={{\n    height: '100vh',\n    position: 'relative',\n    backgroundColor: '#f5f5f5',\n  }}\n>\n  <div style={{ padding: '2rem' }}>\n    <h1 style={{ fontSize: '2rem', marginBottom: '1rem', color: '#333' }}>\n      🎮 Fun Content Management\n    </h1>\n    <p style={{ marginBottom: '2rem', color: '#666' }}>\n      Managing superheroes and pizza! The slideout appears from the left.\n    </p>\n  </div>\n  <ContentfulSlideout",
+            {
+              "kind": "attr",
+              "arg": "isOpen",
+              "text": "\n    isOpen",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "entry",
+              "text": "\n    entry={{\n      sys: {\n        id: 'hero-001',\n        contentType: {\n          sys: { id: 'superhero' },\n          name: 'Superhero Character',\n        },\n        createdAt: '2024-01-15T09:00:00Z',\n        updatedAt: '2024-01-20T14:30:00Z',\n        publishedAt: '2024-01-18T10:00:00Z',\n        version: 12,\n      },\n      sections: [\n        {\n          id: 'basicInfo',\n          title: 'Hero Identity',\n          collapsible: false,\n          fields: [\n            {\n              id: 'heroName',\n              name: 'Hero Name',\n              type: 'text',\n              value: 'Captain Cosmic',\n              required: true,\n              maxLength: 50,\n              placeholder: 'Enter superhero name',\n            },\n            {\n              id: 'realName',\n              name: 'Secret Identity',\n              type: 'text',\n              value: 'Dr. Sarah Chen',\n              required: true,\n              maxLength: 100,\n              helpText: \"The hero's real name (classified)\",\n            },\n            {\n              id: 'origin',\n              name: 'Origin Story',\n              type: 'textarea',\n              value:\n                'Gained cosmic powers after being exposed to a mysterious meteor during a deep space research mission.',\n              required: true,\n              maxLength: 500,\n              placeholder: 'How did they get their powers?',\n            },\n          ],\n        },\n        {\n          id: 'powers',\n          title: 'Powers & Abilities',\n          collapsible: true,\n          defaultCollapsed: false,\n          fields: [\n            {\n              id: 'primaryPower',\n              name: 'Primary Power',\n              type: 'select',\n              value: 'Cosmic Energy Manipulation',\n              required: true,\n              options: [\n                'Super Strength',\n                'Flight',\n                'Telepathy',\n                'Cosmic Energy Manipulation',\n                'Time Control',\n              ],\n            },\n            {\n              id: 'powerLevel',\n              name: 'Power Level (1-100)',\n              type: 'number',\n              value: 85,\n              required: true,\n              helpText: 'Overall power rating',\n            },\n            {\n              id: 'canFly',\n              name: 'Can Fly',\n              type: 'boolean',\n              value: true,\n              required: false,\n            },\n          ],\n        },\n      ],\n      metadata: {\n        tags: ['superhero', 'cosmic', 'space'],\n        status: 'published',\n      },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "readOnly",
+              "text": "\n    readOnly={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClose",
+              "text": "\n    onClose={action('slideout-closed')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSave",
+              "text": "\n    onSave={action('entry-saved')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onPublish",
+              "text": "\n    onPublish={action('entry-published')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onPreview",
+              "text": "\n    onPreview={action('entry-previewed')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isOpen",
+                "entry",
+                "readOnly",
+                "onClose",
+                "onSave",
+                "onPublish",
+                "onPreview"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n</div>;"
+          ]
+        },
+        "components-contentfulslideout--pizza": {
+          "id": "components-contentfulslideout--pizza",
+          "name": "Pizza",
+          "snippet": "const Pizza = () => <div\n  style={{\n    height: '100vh',\n    position: 'relative',\n    backgroundColor: '#f5f5f5',\n  }}\n>\n  <div style={{ padding: '2rem' }}>\n    <h1 style={{ fontSize: '2rem', marginBottom: '1rem', color: '#333' }}>\n      🎮 Fun Content Management\n    </h1>\n    <p style={{ marginBottom: '2rem', color: '#666' }}>\n      Managing superheroes and pizza! The slideout appears from the left.\n    </p>\n  </div>\n  <ContentfulSlideout\n    isOpen\n    entry={{\n      sys: {\n        id: 'pizza-supreme',\n        contentType: {\n          sys: { id: 'menuItem' },\n          name: 'Pizza Menu Item',\n        },\n        createdAt: '2024-01-12T11:00:00Z',\n        updatedAt: '2024-01-22T16:20:00Z',\n        version: 5,\n      },\n      sections: [\n        {\n          id: 'pizzaBasics',\n          title: 'Pizza Details',\n          collapsible: false,\n          fields: [\n            {\n              id: 'name',\n              name: 'Pizza Name',\n              type: 'text',\n              value: 'The Supreme Overlord',\n              required: true,\n              maxLength: 50,\n              placeholder: 'Enter pizza name',\n            },\n            {\n              id: 'description',\n              name: 'Description',\n              type: 'textarea',\n              value:\n                'A legendary pizza loaded with pepperoni, sausage, mushrooms, peppers, and extra cheese!',\n              required: true,\n              maxLength: 300,\n            },\n            {\n              id: 'category',\n              name: 'Category',\n              type: 'select',\n              value: 'Specialty Pizza',\n              required: true,\n              options: ['Classic', 'Specialty Pizza', 'Vegetarian', 'Vegan'],\n            },\n          ],\n        },\n        {\n          id: 'pricing',\n          title: 'Pricing',\n          collapsible: true,\n          defaultCollapsed: false,\n          fields: [\n            {\n              id: 'price',\n              name: 'Price (USD)',\n              type: 'number',\n              value: 22.99,\n              required: true,\n            },\n            {\n              id: 'available',\n              name: 'Currently Available',\n              type: 'boolean',\n              value: true,\n              required: true,\n            },\n          ],\n        },\n      ],\n      metadata: {\n        tags: ['pizza', 'specialty', 'popular'],\n        status: 'published',\n      },\n    }}\n    readOnly={false}\n    onClose={action('slideout-closed')}\n    onSave={action('entry-saved')}\n    onPublish={action('entry-published')}\n    onPreview={action('entry-previewed')}\n  />\n</div>;",
+          "template": [
+            "const Pizza = () => <div\n  style={{\n    height: '100vh',\n    position: 'relative',\n    backgroundColor: '#f5f5f5',\n  }}\n>\n  <div style={{ padding: '2rem' }}>\n    <h1 style={{ fontSize: '2rem', marginBottom: '1rem', color: '#333' }}>\n      🎮 Fun Content Management\n    </h1>\n    <p style={{ marginBottom: '2rem', color: '#666' }}>\n      Managing superheroes and pizza! The slideout appears from the left.\n    </p>\n  </div>\n  <ContentfulSlideout",
+            {
+              "kind": "attr",
+              "arg": "isOpen",
+              "text": "\n    isOpen",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "entry",
+              "text": "\n    entry={{\n      sys: {\n        id: 'pizza-supreme',\n        contentType: {\n          sys: { id: 'menuItem' },\n          name: 'Pizza Menu Item',\n        },\n        createdAt: '2024-01-12T11:00:00Z',\n        updatedAt: '2024-01-22T16:20:00Z',\n        version: 5,\n      },\n      sections: [\n        {\n          id: 'pizzaBasics',\n          title: 'Pizza Details',\n          collapsible: false,\n          fields: [\n            {\n              id: 'name',\n              name: 'Pizza Name',\n              type: 'text',\n              value: 'The Supreme Overlord',\n              required: true,\n              maxLength: 50,\n              placeholder: 'Enter pizza name',\n            },\n            {\n              id: 'description',\n              name: 'Description',\n              type: 'textarea',\n              value:\n                'A legendary pizza loaded with pepperoni, sausage, mushrooms, peppers, and extra cheese!',\n              required: true,\n              maxLength: 300,\n            },\n            {\n              id: 'category',\n              name: 'Category',\n              type: 'select',\n              value: 'Specialty Pizza',\n              required: true,\n              options: ['Classic', 'Specialty Pizza', 'Vegetarian', 'Vegan'],\n            },\n          ],\n        },\n        {\n          id: 'pricing',\n          title: 'Pricing',\n          collapsible: true,\n          defaultCollapsed: false,\n          fields: [\n            {\n              id: 'price',\n              name: 'Price (USD)',\n              type: 'number',\n              value: 22.99,\n              required: true,\n            },\n            {\n              id: 'available',\n              name: 'Currently Available',\n              type: 'boolean',\n              value: true,\n              required: true,\n            },\n          ],\n        },\n      ],\n      metadata: {\n        tags: ['pizza', 'specialty', 'popular'],\n        status: 'published',\n      },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "readOnly",
+              "text": "\n    readOnly={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClose",
+              "text": "\n    onClose={action('slideout-closed')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSave",
+              "text": "\n    onSave={action('entry-saved')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onPublish",
+              "text": "\n    onPublish={action('entry-published')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onPreview",
+              "text": "\n    onPreview={action('entry-previewed')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isOpen",
+                "entry",
+                "readOnly",
+                "onClose",
+                "onSave",
+                "onPublish",
+                "onPreview"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n</div>;"
+          ]
+        },
+        "components-contentfulslideout--read-only": {
+          "id": "components-contentfulslideout--read-only",
+          "name": "Read Only",
+          "snippet": "const ReadOnly = () => <div\n  style={{\n    height: '100vh',\n    position: 'relative',\n    backgroundColor: '#f5f5f5',\n  }}\n>\n  <div style={{ padding: '2rem' }}>\n    <h1 style={{ fontSize: '2rem', marginBottom: '1rem', color: '#333' }}>\n      🎮 Fun Content Management\n    </h1>\n    <p style={{ marginBottom: '2rem', color: '#666' }}>\n      Managing superheroes and pizza! The slideout appears from the left.\n    </p>\n  </div>\n  <ContentfulSlideout\n    isOpen\n    entry={{\n      sys: {\n        id: 'hero-001',\n        contentType: {\n          sys: { id: 'superhero' },\n          name: 'Superhero Character',\n        },\n        createdAt: '2024-01-15T09:00:00Z',\n        updatedAt: '2024-01-20T14:30:00Z',\n        publishedAt: '2024-01-18T10:00:00Z',\n        version: 12,\n      },\n      sections: [\n        {\n          id: 'basicInfo',\n          title: 'Hero Identity',\n          collapsible: false,\n          fields: [\n            {\n              id: 'heroName',\n              name: 'Hero Name',\n              type: 'text',\n              value: 'Captain Cosmic',\n              required: true,\n              maxLength: 50,\n              placeholder: 'Enter superhero name',\n            },\n            {\n              id: 'realName',\n              name: 'Secret Identity',\n              type: 'text',\n              value: 'Dr. Sarah Chen',\n              required: true,\n              maxLength: 100,\n              helpText: \"The hero's real name (classified)\",\n            },\n            {\n              id: 'origin',\n              name: 'Origin Story',\n              type: 'textarea',\n              value:\n                'Gained cosmic powers after being exposed to a mysterious meteor during a deep space research mission.',\n              required: true,\n              maxLength: 500,\n              placeholder: 'How did they get their powers?',\n            },\n          ],\n        },\n        {\n          id: 'powers',\n          title: 'Powers & Abilities',\n          collapsible: true,\n          defaultCollapsed: false,\n          fields: [\n            {\n              id: 'primaryPower',\n              name: 'Primary Power',\n              type: 'select',\n              value: 'Cosmic Energy Manipulation',\n              required: true,\n              options: [\n                'Super Strength',\n                'Flight',\n                'Telepathy',\n                'Cosmic Energy Manipulation',\n                'Time Control',\n              ],\n            },\n            {\n              id: 'powerLevel',\n              name: 'Power Level (1-100)',\n              type: 'number',\n              value: 85,\n              required: true,\n              helpText: 'Overall power rating',\n            },\n            {\n              id: 'canFly',\n              name: 'Can Fly',\n              type: 'boolean',\n              value: true,\n              required: false,\n            },\n          ],\n        },\n      ],\n      metadata: {\n        tags: ['superhero', 'cosmic', 'space'],\n        status: 'published',\n      },\n    }}\n    readOnly\n    onClose={action('slideout-closed')}\n    onSave={action('entry-saved')}\n    onPublish={action('entry-published')}\n    onPreview={action('entry-previewed')}\n  />\n</div>;",
+          "template": [
+            "const ReadOnly = () => <div\n  style={{\n    height: '100vh',\n    position: 'relative',\n    backgroundColor: '#f5f5f5',\n  }}\n>\n  <div style={{ padding: '2rem' }}>\n    <h1 style={{ fontSize: '2rem', marginBottom: '1rem', color: '#333' }}>\n      🎮 Fun Content Management\n    </h1>\n    <p style={{ marginBottom: '2rem', color: '#666' }}>\n      Managing superheroes and pizza! The slideout appears from the left.\n    </p>\n  </div>\n  <ContentfulSlideout",
+            {
+              "kind": "attr",
+              "arg": "isOpen",
+              "text": "\n    isOpen",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "entry",
+              "text": "\n    entry={{\n      sys: {\n        id: 'hero-001',\n        contentType: {\n          sys: { id: 'superhero' },\n          name: 'Superhero Character',\n        },\n        createdAt: '2024-01-15T09:00:00Z',\n        updatedAt: '2024-01-20T14:30:00Z',\n        publishedAt: '2024-01-18T10:00:00Z',\n        version: 12,\n      },\n      sections: [\n        {\n          id: 'basicInfo',\n          title: 'Hero Identity',\n          collapsible: false,\n          fields: [\n            {\n              id: 'heroName',\n              name: 'Hero Name',\n              type: 'text',\n              value: 'Captain Cosmic',\n              required: true,\n              maxLength: 50,\n              placeholder: 'Enter superhero name',\n            },\n            {\n              id: 'realName',\n              name: 'Secret Identity',\n              type: 'text',\n              value: 'Dr. Sarah Chen',\n              required: true,\n              maxLength: 100,\n              helpText: \"The hero's real name (classified)\",\n            },\n            {\n              id: 'origin',\n              name: 'Origin Story',\n              type: 'textarea',\n              value:\n                'Gained cosmic powers after being exposed to a mysterious meteor during a deep space research mission.',\n              required: true,\n              maxLength: 500,\n              placeholder: 'How did they get their powers?',\n            },\n          ],\n        },\n        {\n          id: 'powers',\n          title: 'Powers & Abilities',\n          collapsible: true,\n          defaultCollapsed: false,\n          fields: [\n            {\n              id: 'primaryPower',\n              name: 'Primary Power',\n              type: 'select',\n              value: 'Cosmic Energy Manipulation',\n              required: true,\n              options: [\n                'Super Strength',\n                'Flight',\n                'Telepathy',\n                'Cosmic Energy Manipulation',\n                'Time Control',\n              ],\n            },\n            {\n              id: 'powerLevel',\n              name: 'Power Level (1-100)',\n              type: 'number',\n              value: 85,\n              required: true,\n              helpText: 'Overall power rating',\n            },\n            {\n              id: 'canFly',\n              name: 'Can Fly',\n              type: 'boolean',\n              value: true,\n              required: false,\n            },\n          ],\n        },\n      ],\n      metadata: {\n        tags: ['superhero', 'cosmic', 'space'],\n        status: 'published',\n      },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "readOnly",
+              "text": "\n    readOnly",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClose",
+              "text": "\n    onClose={action('slideout-closed')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSave",
+              "text": "\n    onSave={action('entry-saved')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onPublish",
+              "text": "\n    onPublish={action('entry-published')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onPreview",
+              "text": "\n    onPreview={action('entry-previewed')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isOpen",
+                "entry",
+                "readOnly",
+                "onClose",
+                "onSave",
+                "onPublish",
+                "onPreview"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n</div>;"
+          ]
+        },
+        "components-contentfulslideout--interactive": {
+          "id": "components-contentfulslideout--interactive",
+          "name": "Interactive",
+          "snippet": "const Interactive = () => {\n  const [isOpen, setIsOpen] = React.useState(false)\n  const [currentEntry, setCurrentEntry] =\n    React.useState<ContentfulEntry>(mockSuperheroEntry)\n\n  return (\n    <div\n      style={{\n        height: '100vh',\n        position: 'relative',\n        backgroundColor: '#f5f5f5',\n      }}\n    >\n      <div style={{ padding: '2rem' }}>\n        <h1 style={{ fontSize: '2rem', marginBottom: '1rem', color: '#333' }}>\n          🎮 Interactive Demo\n        </h1>\n        <div style={{ display: 'flex', gap: '1rem', marginBottom: '2rem' }}>\n          <button\n            style={{\n              background: '#8b5cf6',\n              color: 'white',\n              border: 'none',\n              padding: '1rem 1.5rem',\n              borderRadius: '8px',\n              cursor: 'pointer',\n            }}\n            onClick={() => {\n              setCurrentEntry(mockSuperheroEntry)\n              setIsOpen(true)\n            }}\n          >\n            🦸‍♀️ Edit Superhero\n          </button>\n          <button\n            style={{\n              background: '#f97316',\n              color: 'white',\n              border: 'none',\n              padding: '1rem 1.5rem',\n              borderRadius: '8px',\n              cursor: 'pointer',\n            }}\n            onClick={() => {\n              setCurrentEntry(mockPizzaEntry)\n              setIsOpen(true)\n            }}\n          >\n            🍕 Edit Pizza\n          </button>\n        </div>\n      </div>\n\n      <ContentfulSlideout\n        isOpen={isOpen}\n        entry={currentEntry}\n        onClose={() => setIsOpen(false)}\n        onSave={action('entry-saved')}\n        onPublish={action('entry-published')}\n        onPreview={action('entry-previewed')}\n      />\n    </div>\n  )\n};",
+          "template": [
+            "const Interactive = () => {\n  const [isOpen, setIsOpen] = React.useState(false)\n  const [currentEntry, setCurrentEntry] =\n    React.useState<ContentfulEntry>(mockSuperheroEntry)\n\n  return (\n    <div\n      style={{\n        height: '100vh',\n        position: 'relative',\n        backgroundColor: '#f5f5f5',\n      }}\n    >\n      <div style={{ padding: '2rem' }}>\n        <h1 style={{ fontSize: '2rem', marginBottom: '1rem', color: '#333' }}>\n          🎮 Interactive Demo\n        </h1>\n        <div style={{ display: 'flex', gap: '1rem', marginBottom: '2rem' }}>\n          <button\n            style={{\n              background: '#8b5cf6',\n              color: 'white',\n              border: 'none',\n              padding: '1rem 1.5rem',\n              borderRadius: '8px',\n              cursor: 'pointer',\n            }}\n            onClick={() => {\n              setCurrentEntry(mockSuperheroEntry)\n              setIsOpen(true)\n            }}\n          >\n            🦸‍♀️ Edit Superhero\n          </button>\n          <button\n            style={{\n              background: '#f97316',\n              color: 'white',\n              border: 'none',\n              padding: '1rem 1.5rem',\n              borderRadius: '8px',\n              cursor: 'pointer',\n            }}\n            onClick={() => {\n              setCurrentEntry(mockPizzaEntry)\n              setIsOpen(true)\n            }}\n          >\n            🍕 Edit Pizza\n          </button>\n        </div>\n      </div>\n\n      <ContentfulSlideout\n        isOpen={isOpen}\n        entry={currentEntry}\n        onClose={() => setIsOpen(false)}\n        onSave={action('entry-saved')}\n        onPublish={action('entry-published')}\n        onPreview={action('entry-previewed')}\n      />\n    </div>\n  )\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

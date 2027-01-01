@@ -1,0 +1,39 @@
+{
+  "v": 1,
+  "components": {
+    "components-contentfulslideout": {
+      "id": "components-contentfulslideout",
+      "name": "ContentfulSlideout",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-contentfulslideout.json#/components/components-contentfulslideout"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-contentfulslideout.json#/components/components-contentfulslideout"
+      }
+    },
+    "components-flexibleslideout": {
+      "id": "components-flexibleslideout",
+      "name": "FlexibleSlideout",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-flexibleslideout.json#/components/components-flexibleslideout"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-flexibleslideout.json#/components/components-flexibleslideout"
+      }
+    },
+    "welcome": {
+      "id": "welcome",
+      "name": "Welcome",
+      "docgen": {
+        "$ref": "../services/core/docgen/welcome.json#/components/welcome"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/welcome.json#/components/welcome"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "react-component-meta",
+    "durationMs": 0
+  }
+}

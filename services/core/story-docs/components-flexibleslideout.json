@@ -1,0 +1,46 @@
+{
+  "components": {
+    "components-flexibleslideout": {
+      "id": "components-flexibleslideout",
+      "name": "FlexibleSlideout",
+      "path": "./src/components/slideout/FlexibleSlideout.stories.tsx",
+      "import": "import { FlexibleSlideout } from 'contentful-slideout';\nimport { action } from 'storybook/actions';",
+      "stories": {
+        "components-flexibleslideout--blog-post": {
+          "id": "components-flexibleslideout--blog-post",
+          "name": "Blog Post",
+          "snippet": "const BlogPost = args => (\n  <div style={{ height: '100vh', position: 'relative' }}>\n    <div\n      style={{\n        padding: '2rem',\n        background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',\n        height: '100%',\n        color: 'white',\n      }}\n    >\n      <h1 style={{ fontSize: '2rem', marginBottom: '1rem' }}>\n        Demo Application\n      </h1>\n      <p style={{ marginBottom: '1rem' }}>\n        This simulates your main application. The slideout appears on top.\n      </p>\n      <button\n        style={{\n          background: '#fff',\n          color: '#333',\n          padding: '0.5rem 1rem',\n          border: 'none',\n          borderRadius: '0.5rem',\n          cursor: 'pointer',\n        }}\n        onClick={action('content-clicked')}\n      >\n        Click to view content\n      </button>\n    </div>\n    <FlexibleSlideout {...(args as any)} />\n  </div>\n);",
+          "template": [
+            "const BlogPost = args => (\n  <div style={{ height: '100vh', position: 'relative' }}>\n    <div\n      style={{\n        padding: '2rem',\n        background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',\n        height: '100%',\n        color: 'white',\n      }}\n    >\n      <h1 style={{ fontSize: '2rem', marginBottom: '1rem' }}>\n        Demo Application\n      </h1>\n      <p style={{ marginBottom: '1rem' }}>\n        This simulates your main application. The slideout appears on top.\n      </p>\n      <button\n        style={{\n          background: '#fff',\n          color: '#333',\n          padding: '0.5rem 1rem',\n          border: 'none',\n          borderRadius: '0.5rem',\n          cursor: 'pointer',\n        }}\n        onClick={action('content-clicked')}\n      >\n        Click to view content\n      </button>\n    </div>\n    <FlexibleSlideout {...(args as any)} />\n  </div>\n);"
+          ],
+          "warning": "Incomplete snippet: `entryTypes` could not be resolved statically."
+        },
+        "components-flexibleslideout--author": {
+          "id": "components-flexibleslideout--author",
+          "name": "Author",
+          "error": {
+            "name": "SyntaxError",
+            "message": "Expected render to be an arrow function or function expression\nsrc/components/slideout/FlexibleSlideout.stories.tsx: (151:10)\n> 151 |   render: BlogPost.render,\n      |           ^"
+          }
+        },
+        "components-flexibleslideout--mobile-view": {
+          "id": "components-flexibleslideout--mobile-view",
+          "name": "Mobile View",
+          "error": {
+            "name": "SyntaxError",
+            "message": "Expected render to be an arrow function or function expression\nsrc/components/slideout/FlexibleSlideout.stories.tsx: (164:10)\n> 164 |   render: BlogPost.render,\n      |           ^"
+          }
+        },
+        "components-flexibleslideout--with-real-contentful-data": {
+          "id": "components-flexibleslideout--with-real-contentful-data",
+          "name": "With Real Contentful Data",
+          "error": {
+            "name": "SyntaxError",
+            "message": "Expected render to be an arrow function or function expression\nsrc/components/slideout/FlexibleSlideout.stories.tsx: (196:10)\n> 196 |   render: BlogPost.render,\n      |           ^"
+          }
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

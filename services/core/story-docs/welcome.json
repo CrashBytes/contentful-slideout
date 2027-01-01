@@ -1,0 +1,30 @@
+{
+  "components": {
+    "welcome": {
+      "id": "welcome",
+      "name": "Welcome",
+      "path": "./stories/Welcome.stories.tsx",
+      "import": "import { Welcome } from 'contentful-slideout';",
+      "stories": {
+        "welcome--default": {
+          "id": "welcome--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Welcome />;",
+          "template": [
+            "const Default = () => <Welcome",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
